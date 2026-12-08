@@ -25,7 +25,7 @@ fi
 # Build EvolutionX userdebug package for Galaxy A12s (SM-A127F) with Muru defaults
 set +u
 . build/envsetup.sh
-lunch evolution_a12s-cp2a-userdebug
+lunch lineage_a12s-cp2a-userdebug
 m evolution -j"$(nproc)"
 set -u
 
