@@ -25,7 +25,7 @@ fi
 # Build PixelOS (seventeen) userdebug package for Galaxy A12s (SM-A127F)
 set +u
 . build/envsetup.sh
-lunch aosp_a12s-cp2a-userdebug
+lunch custom_a12s-cp2a-userdebug
 m pixelos -j"$(nproc)"
 set -u
 
