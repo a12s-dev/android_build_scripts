@@ -22,26 +22,18 @@ if [ -x device/samsung/a12s/patches/apply.sh ]; then
     bash device/samsung/a12s/patches/apply.sh "$(pwd)"
 fi
 
-# Ensure AOSPA/PenguinOS barista beans exist for a12s
-mkdir -p vendor/aospa/products/a12s
-if [ ! -f vendor/aospa/products/a12s/beans.xml ]; then
-    printf '<?xml version="1.0" encoding="UTF-8"?>\n<manifest>\n</manifest>\n' > vendor/aospa/products/a12s/beans.xml
-fi
-
-# Build PenguinOS (celerity) userdebug GMS package for Galaxy A12s (SM-A127F)
-if [ -x ./rom-build.sh ]; then
-    ./rom-build.sh a12s -i -t userdebug -g
-else
-    . build/envsetup.sh
-    lunch aospa_a12s-cp2a-userdebug
-    m otapackage -j"$(nproc)"
-fi
+# Build EvolutionX userdebug package for Galaxy A12s (SM-A127F) with Muru defaults
+set +u
+. build/envsetup.sh
+lunch evolution_a12s-cp2a-userdebug
+m evolution -j"$(nproc)"
+set -u
 
 # Replace standalone out/target/product/a12s/vbmeta.img with verified working vbmeta.img
 OUT_DIR_A12S="out/target/product/a12s"
 if [ -d "$OUT_DIR_A12S" ]; then
     cp -f device/samsung/a12s/prebuilt/vbmeta.img "$OUT_DIR_A12S/vbmeta.img"
-    for z in "$OUT_DIR_A12S"/aospa_a12s-ota.zip "$OUT_DIR_A12S"/PenguinOS-*a12s*.zip "$OUT_DIR_A12S"/lineage-*a12s*.zip; do
+    for z in "$OUT_DIR_A12S"/EvolutionX-*a12s*.zip "$OUT_DIR_A12S"/evolution_*a12s*.zip; do
         if [ -f "$z" ]; then
             ZIP_VBMETA_SHA="$(unzip -p "$z" vbmeta.img 2>/dev/null | sha256sum | awk '{print $1}')"
             if [ "$ZIP_VBMETA_SHA" != "$VBMETA_SHA256" ]; then
