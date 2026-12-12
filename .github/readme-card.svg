@@ -1,421 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" role="img" aria-label="Exynos 850 Build Scripts — a12s-dev/android_build_scripts">
-  <title>Exynos 850 Build Scripts (a12s-dev/android_build_scripts)</title>
-  <foreignObject x="0" y="0" width="1200" height="700">
-    <div xmlns="http://www.w3.org/1999/xhtml" class="root">
-      <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" role="img" aria-label="android_build_scripts">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d1210"/>
+      <stop offset="100%" stop-color="#381c16"/>
+    </linearGradient>
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fca5a5" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fca5a5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#fca5a5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="60%" stop-color="#782b1e"/>
+      <stop offset="100%" stop-color="#381c16"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="1196" height="216" rx="26"/>
+    </clipPath>
+  </defs>
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .title { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; fill: #fef2f2; }
+    .sub { font-size: 20px; font-weight: 450; fill: #deb4ae; }
+    .tag { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; fill: #fca5a5; }
+    .cta { font-size: 13.5px; font-weight: 600; fill: #fef2f2; }
+    .m-spin { animation: spin 30s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .m-spin-rev { animation: spinRev 22s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .m-float { animation: floatY 4.8s ease-in-out infinite; }
+    .m-float-d { animation: floatY 5.6s ease-in-out infinite 1.2s; }
+    .m-pulse { animation: pulse 3.2s ease-in-out infinite; }
+    .m-pulse-d { animation: pulse 3.8s ease-in-out infinite 1.4s; }
+    .m-dash { animation: dashMove 9s linear infinite; }
+    .m-dash-rev { animation: dashMoveRev 11s linear infinite; }
+    .m-drift { animation: driftX 10s ease-in-out infinite; }
+    .m-drift-slow { animation: driftX 14s ease-in-out infinite reverse; }
+    .m-bar { animation: barWave 2.6s ease-in-out infinite; }
+    .m-breathe { animation: breathe 7s ease-in-out infinite; }
+    .m-breathe-d { animation: breathe 8.5s ease-in-out infinite 1.5s; }
+    .sheen { animation: sheenSweep 7.5s ease-in-out infinite; }
+    .dot-live { animation: liveDot 2.4s ease-in-out infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.78; } }
+    @keyframes dashMove { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -320; } }
+    @keyframes dashMoveRev { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 280; } }
+    @keyframes driftX { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-28px); } }
+    @keyframes barWave { 0%, 100% { transform: scaleY(0.55); opacity: 0.28; } 50% { transform: scaleY(1); opacity: 0.65; } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+    @keyframes sheenSweep { 0% { transform: translateX(-420px); } 45%, 100% { transform: translateX(1320px); } }
+    @keyframes liveDot { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @media (max-width: 680px) {
+      .title { font-size: 44px; }
+      .sub { font-size: 22px; }
+      .cta-pill { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
 
-        .root {
-          width: 1200px;
-          height: 700px;
-          padding: 28px;
-          background:
-            radial-gradient(circle at 88% 8%, rgba(107, 32, 41, 0.30), transparent 46%),
-            radial-gradient(circle at 10% 94%, rgba(83, 57, 42, 0.24), transparent 45%),
-            #1a1313;
-          color: #f0e6e6;
-          font-family: 'Google Sans Flex', 'Google Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-          display: grid;
-          grid-template-rows: auto 1fr auto;
-          gap: 18px;
-          border-radius: 24px;
-          overflow: hidden;
-        }
+  <g clip-path="url(#cardClip)">
+    <rect x="2" y="2" width="1196" height="216" rx="26" fill="url(#bgGrad)"/>
+    <g><rect x="920" y="137" width="12" height="38" rx="6" fill="#fca5a5" opacity="0.38" class="m-bar" style="animation-delay:0.00s;transform-origin:926px 175px"/><rect x="944" y="103" width="12" height="72" rx="6" fill="#fca5a5" opacity="0.38" class="m-bar" style="animation-delay:0.18s;transform-origin:950px 175px"/><rect x="968" y="121" width="12" height="54" rx="6" fill="#fca5a5" opacity="0.38" class="m-bar" style="animation-delay:0.36s;transform-origin:974px 175px"/><rect x="992" y="83" width="12" height="92" rx="6" fill="#fca5a5" opacity="0.38" class="m-bar" style="animation-delay:0.54s;transform-origin:998px 175px"/><rect x="1016" y="113" width="12" height="62" rx="6" fill="#fca5a5" opacity="0.38" class="m-bar" style="animation-delay:0.72s;transform-origin:1022px 175px"/><rect x="1040" y="91" width="12" height="84" rx="6" fill="#fca5a5" opacity="0.38" class="m-bar" style="animation-delay:0.90s;transform-origin:1046px 175px"/><rect x="1064" y="131" width="12" height="44" rx="6" fill="#fca5a5" opacity="0.38" class="m-bar" style="animation-delay:1.08s;transform-origin:1070px 175px"/><rect x="1088" y="99" width="12" height="76" rx="6" fill="#fca5a5" opacity="0.38" class="m-bar" style="animation-delay:1.26s;transform-origin:1094px 175px"/><rect x="1112" y="117" width="12" height="58" rx="6" fill="#fca5a5" opacity="0.38" class="m-bar" style="animation-delay:1.44s;transform-origin:1118px 175px"/></g>
+    
+        <g opacity="0.85">
+          <circle cx="38" cy="28" r="5" fill="#f87171"/>
+          <circle cx="56" cy="28" r="5" fill="#fbbf24"/>
+          <circle cx="74" cy="28" r="5" fill="#4ade80"/>
+          <line x1="20" y1="46" x2="1180" y2="46" stroke="#692a1e" stroke-width="1" opacity="0.65"/>
+        </g>
+    <rect class="sheen" x="0" y="0" width="260" height="220" fill="url(#sheenGrad)" transform="skewX(-20)"/>
 
-        /* Animations */
-        @keyframes spinCookie {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes floatLogo {
-          0%, 100% { transform: translateY(0px) scale(1); }
-          50% { transform: translateY(-6px) scale(1.03); }
-        }
-        @keyframes sheenSweep {
-          0%, 72% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
-          84% { opacity: 1; }
-          100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
-        }
-        @keyframes pulseDot {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.45; transform: scale(0.82); }
-        }
-        @keyframes cardGlow {
-          0%, 100% { border-color: rgba(85, 70, 70, 0.50); }
-          50% { border-color: rgba(217, 185, 163, 0.25); }
-        }
+    <!-- Animated Emblem -->
+    <g class="m-float">
+      <rect x="28" y="96" width="72" height="72" rx="20" fill="#782b1e" stroke="#fca5a5" stroke-opacity="0.45" stroke-width="1.5"/>
+      <g transform="translate(46, 114) scale(1.5)" fill="#fca5a5" color="#fca5a5">
+        <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm1.5 4.5l3.5 3.5-3.5 3.5 1.4 1.4L11.8 12 6.9 7.1 5.5 8.5zM12 15h6v2h-6v-2z"/>
+      </g>
+    </g>
 
-        /* HERO */
-        .hero {
-          position: relative;
-          overflow: hidden;
-          border-radius: 32px;
-          background: #53392a;
-          color: #fcdec9;
-          padding: 28px 32px;
-          display: grid;
-          grid-template-columns: 1fr auto;
-          gap: 24px;
-          align-items: center;
-        }
+    <!-- Title Block -->
+    <g class="font">
+      <text x="126" y="86" class="mono tag">BUILD · EVOLUTION-24.0</text>
+      <text x="126" y="134" class="title">android_build_scripts</text>
+      <text x="126" y="168" class="sub">Automated ROM compilation &amp; CI pipelines for a12s</text>
+    </g>
 
-        .hero-sheen {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 42%;
-          height: 100%;
-          background: linear-gradient(90deg, transparent, rgba(252, 222, 201, 0.11), transparent);
-          animation: sheenSweep 8s ease-in-out infinite;
-          pointer-events: none;
-        }
+    <!-- Clickable Site Pill -->
+    <g class="cta-pill" transform="translate(1004, 168)">
+      <rect x="0" y="0" width="172" height="32" rx="16" fill="#1d1210" fill-opacity="0.82" stroke="#692a1e" stroke-width="1.2"/>
+      <circle class="dot-live" cx="18" cy="16" r="4.5" fill="#fca5a5"/>
+      <text x="32" y="20.5" class="mono cta">a12s / roms ↗</text>
+    </g>
+  </g>
 
-        .hero-decor {
-          position: absolute;
-          top: -78px;
-          right: -46px;
-          width: 300px;
-          height: 300px;
-          color: #d9b9a3;
-          opacity: 0.16;
-          animation: spinCookie 34s linear infinite;
-          transform-origin: center;
-          pointer-events: none;
-        }
-        .hero-decor svg { width: 100%; height: 100%; display: block; }
-
-        .hero-left {
-          position: relative;
-          z-index: 1;
-          display: grid;
-          gap: 10px;
-          min-width: 0;
-        }
-
-        .hero-meta {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          flex-wrap: wrap;
-        }
-
-        .repo-path {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          padding: 5px 12px 5px 7px;
-          border-radius: 999px;
-          background: rgba(252, 222, 201, 0.14);
-          border: 1px solid rgba(252, 222, 201, 0.24);
-          font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-          font-size: 13px;
-          font-weight: 600;
-          color: #fcdec9;
-        }
-
-        .repo-avatar {
-          width: 22px;
-          height: 22px;
-          border-radius: 6px;
-          overflow: hidden;
-          display: inline-flex;
-          background: #1a1313;
-        }
-        .repo-avatar svg { width: 100%; height: 100%; display: block; }
-
-        .badge {
-          display: inline-flex;
-          align-items: center;
-          padding: 5px 12px;
-          border-radius: 999px;
-          background: #d9b9a3;
-          color: #392214;
-          font-size: 12px;
-          font-weight: 700;
-          letter-spacing: 0.02em;
-        }
-
-        .branch-pill {
-          display: inline-flex;
-          align-items: center;
-          padding: 5px 12px;
-          border-radius: 999px;
-          background: rgba(20, 13, 13, 0.34);
-          color: #fcdec9;
-          font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-          font-size: 12px;
-          font-weight: 600;
-        }
-
-        .hero h1 {
-          font-size: 38px;
-          line-height: 1.08;
-          font-weight: 700;
-          letter-spacing: -0.02em;
-        }
-
-        .hero p {
-          font-size: 16px;
-          line-height: 1.42;
-          opacity: 0.92;
-          max-width: 780px;
-        }
-
-        .hero-logo {
-          position: relative;
-          z-index: 1;
-          width: 112px;
-          height: 112px;
-          border-radius: 28px;
-          background: rgba(252, 222, 201, 0.15);
-          border: 1px solid rgba(252, 222, 201, 0.24);
-          padding: 22px;
-          display: grid;
-          place-items: center;
-          color: #fcdec9;
-          animation: floatLogo 5.5s ease-in-out infinite;
-        }
-        .hero-logo svg { width: 100%; height: 100%; display: block; }
-
-        /* BENTO */
-        .bento {
-          display: grid;
-          grid-template-columns: 1.02fr 1.28fr 1fr;
-          gap: 18px;
-          min-height: 0;
-        }
-
-        .card {
-          border-radius: 26px;
-          background: #211a1a;
-          border: 1px solid rgba(85, 70, 70, 0.50);
-          padding: 22px 24px;
-          display: flex;
-          flex-direction: column;
-          gap: 13px;
-          min-width: 0;
-          animation: cardGlow 6s ease-in-out infinite;
-        }
-        .card:nth-child(2) { animation-delay: 2s; }
-        .card:nth-child(3) { animation-delay: 4s; }
-
-        .card-kicker {
-          font-size: 11px;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.09em;
-          color: #d9b9a3;
-        }
-
-        .card-title {
-          font-size: 19px;
-          font-weight: 700;
-          letter-spacing: -0.01em;
-          color: #f0e6e6;
-          margin-top: -8px;
-        }
-
-        .specs { display: grid; gap: 10px; }
-
-        .spec-row {
-          display: grid;
-          gap: 2px;
-          padding: 9px 12px;
-          border-radius: 14px;
-          background: #272020;
-        }
-
-        .spec-k {
-          font-size: 11px;
-          font-weight: 600;
-          color: #a3908f;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-        }
-
-        .spec-v {
-          font-size: 14px;
-          font-weight: 600;
-          color: #f0e6e6;
-          line-height: 1.3;
-        }
-
-        .highlights {
-          list-style: none;
-          display: grid;
-          gap: 10px;
-        }
-
-        .highlights li {
-          position: relative;
-          padding-left: 18px;
-          font-size: 14.5px;
-          line-height: 1.4;
-          color: #d8c5c4;
-        }
-
-        .highlights li::before {
-          content: '';
-          position: absolute;
-          left: 0;
-          top: 7px;
-          width: 7px;
-          height: 7px;
-          border-radius: 999px;
-          background: #d9b9a3;
-        }
-
-        .code-box {
-          background: #140d0d;
-          border: 1px solid rgba(85, 70, 70, 0.55);
-          border-radius: 16px;
-          padding: 14px 16px;
-          font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-          font-size: 12px;
-          line-height: 1.55;
-          color: #ffdad9;
-          white-space: pre-wrap;
-          overflow-wrap: anywhere;
-          flex: 1;
-        }
-
-        .code-note {
-          font-size: 13px;
-          line-height: 1.4;
-          color: #a3908f;
-        }
-
-        /* FOOTER */
-        .footer {
-          border-radius: 20px;
-          background: #211a1a;
-          border: 1px solid rgba(85, 70, 70, 0.44);
-          padding: 13px 22px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-        }
-
-        .brand-foot {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          font-size: 14px;
-          font-weight: 650;
-          color: #f0e6e6;
-        }
-
-        .brand-dot {
-          width: 7px;
-          height: 7px;
-          border-radius: 999px;
-          background: #d9b9a3;
-          animation: pulseDot 2.8s ease-in-out infinite;
-        }
-
-        .brand-sub { color: #d8c5c4; font-weight: 500; }
-
-        .foot-pills { display: flex; align-items: center; gap: 8px; }
-
-        .foot-pill {
-          padding: 5px 12px;
-          border-radius: 999px;
-          background: #312929;
-          color: #d8c5c4;
-          font-size: 12px;
-          font-weight: 600;
-        }
-
-        /* AUTO-ADJUST FOR MOBILE / NARROW VIEWPORTS (&lt;= 680px) */
-        @media (max-width: 680px) {
-          .root { padding: 22px; gap: 14px; }
-          .hero { padding: 22px 26px; }
-          .repo-path { font-size: 16px; padding: 6px 13px 6px 8px; }
-          .repo-avatar { width: 24px; height: 24px; }
-          .badge, .branch-pill { font-size: 14px; padding: 6px 13px; }
-          .hero h1 { font-size: 42px; }
-          .hero p { font-size: 18px; line-height: 1.34; }
-          .hero-logo { width: 118px; height: 118px; padding: 20px; }
-          .bento { grid-template-columns: 1fr 1.35fr; gap: 14px; }
-          .card-quick { display: none; }
-          .card { padding: 18px 22px; gap: 10px; overflow: hidden; }
-          .card-kicker { font-size: 13px; }
-          .card-title { font-size: 22px; margin-top: -6px; }
-          .specs { gap: 8px; }
-          .spec-row { padding: 9px 12px; }
-          .spec-k { font-size: 12px; }
-          .spec-v { font-size: 16.5px; }
-          .highlights { gap: 9px; }
-          .highlights li { font-size: 16.5px; line-height: 1.32; padding-left: 20px; }
-          .highlights li::before { width: 8px; height: 8px; top: 8px; }
-          .footer { padding: 12px 20px; }
-          .brand-foot { font-size: 17px; }
-          .foot-pill { font-size: 14px; padding: 6px 13px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .hero-decor, .hero-logo, .hero-sheen, .brand-dot, .card { animation: none; }
-        }
-      </style>
-
-      <header class="hero">
-        <div class="hero-sheen"></div>
-        <div class="hero-decor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 2 C56 2, 60 8, 66 10 C72 12, 79 9, 84 14 C89 19, 87 26, 90 32 C93 38, 99 42, 99 49 C99 56, 93 60, 91 66 C89 72, 92 79, 87 84 C82 89, 75 87, 69 90 C63 93, 59 99, 52 99 C45 99, 41 93, 35 91 C29 89, 22 92, 17 87 C12 82, 14 75, 11 69 C8 63, 2 59, 2 52 C2 45, 8 41, 10 35 C12 29, 9 22, 14 17 C19 12, 26 14, 32 11 C38 8, 44 2, 50 2 Z"/></svg></div>
-        <div class="hero-left">
-          <div class="hero-meta">
-            <span class="repo-path">
-              <span class="repo-avatar"><svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-  <rect width="460" height="460" fill="#5c5c5c"/>
-  <path d="M430.0 459.0C427.2 452.8 418.7 446.5 413.0 442.0C407.3 437.5 401.0 434.3 396.0 432.0C391.0 429.7 389.0 428.7 383.0 428.0C377.0 427.3 376.5 425.0 360.0 428.0C343.5 431.0 302.2 441.0 284.0 446.0C265.8 451.0 256.8 455.7 251.0 458.0C245.2 460.3 249.3 456.5 249.0 460.0C248.7 463.5 218.8 475.8 249.0 479.0C279.2 482.2 399.8 482.3 430.0 479.0C460.2 475.7 432.8 465.2 430.0 459.0ZM-20.0 278.0C-23.5 311.5 -48.8 445.5 -20.0 479.0C8.8 512.5 124.2 482.5 153.0 479.0C181.8 475.5 152.3 462.5 153.0 458.0C153.7 453.5 155.7 455.7 157.0 452.0C158.3 448.3 160.7 442.5 161.0 436.0C161.3 429.5 160.5 420.0 159.0 413.0C157.5 406.0 156.8 404.7 152.0 394.0C147.2 383.3 136.8 365.3 130.0 349.0C123.2 332.7 115.5 307.5 111.0 296.0C106.5 284.5 106.7 285.3 103.0 280.0C99.3 274.7 93.8 267.8 89.0 264.0C84.2 260.2 79.5 258.2 74.0 257.0C68.5 255.8 64.3 255.3 56.0 257.0C47.7 258.7 33.2 263.5 24.0 267.0C14.8 270.5 8.3 276.2 1.0 278.0C-6.3 279.8 -16.5 244.5 -20.0 278.0ZM368.0 -20.0C349.5 -16.8 370.5 -7.2 368.0 -1.0C365.5 5.2 356.5 11.8 353.0 17.0C349.5 22.2 348.5 25.0 347.0 30.0C345.5 35.0 343.0 33.0 344.0 47.0C345.0 61.0 350.3 98.7 353.0 114.0C355.7 129.3 354.0 124.7 360.0 139.0C366.0 153.3 380.5 180.5 389.0 200.0C397.5 219.5 404.7 242.2 411.0 256.0C417.3 269.8 422.3 277.0 427.0 283.0C431.7 289.0 435.7 290.5 439.0 292.0C442.3 293.5 443.5 293.5 447.0 292.0C450.5 290.5 454.7 284.5 460.0 283.0C465.3 281.5 475.8 333.5 479.0 283.0C482.2 232.5 497.5 30.5 479.0 -20.0C460.5 -70.5 386.5 -23.2 368.0 -20.0Z" fill="#3b3b3b"/>
-  <path d="M20.0 -20.0C-26.5 -10.2 17.7 25.8 18.0 39.0C18.3 52.2 19.7 52.2 22.0 59.0C24.3 65.8 25.0 69.3 32.0 80.0C39.0 90.7 56.5 111.8 64.0 123.0C71.5 134.2 72.7 134.8 77.0 147.0C81.3 159.2 86.7 185.2 90.0 196.0C93.3 206.8 93.7 206.3 97.0 212.0C100.3 217.7 102.8 222.2 110.0 230.0C117.2 237.8 132.8 250.8 140.0 259.0C147.2 267.2 149.8 272.8 153.0 279.0C156.2 285.2 156.0 284.0 159.0 296.0C162.0 308.0 166.5 334.0 171.0 351.0C175.5 368.0 181.3 381.7 186.0 398.0C190.7 414.3 196.2 439.0 199.0 449.0C201.8 459.0 202.3 453.0 203.0 458.0C203.7 463.0 195.5 475.5 203.0 479.0C210.5 482.5 240.5 482.2 248.0 479.0C255.5 475.8 246.2 464.3 248.0 460.0C249.8 455.7 253.2 466.0 259.0 453.0C264.8 440.0 277.5 397.5 283.0 382.0C288.5 366.5 289.0 366.0 292.0 360.0C295.0 354.0 298.5 348.3 301.0 346.0C303.5 343.7 304.2 344.8 307.0 346.0C309.8 347.2 312.0 348.5 318.0 353.0C324.0 357.5 329.0 362.7 343.0 373.0C357.0 383.3 388.2 406.3 402.0 415.0C415.8 423.7 420.2 423.3 426.0 425.0C431.8 426.7 434.3 425.5 437.0 425.0C439.7 424.5 440.7 423.3 442.0 422.0C443.3 420.7 444.3 419.3 445.0 417.0C445.7 414.7 447.2 416.2 446.0 408.0C444.8 399.8 441.2 379.7 438.0 368.0C434.8 356.3 431.7 349.0 427.0 338.0C422.3 327.0 415.7 312.2 410.0 302.0C404.3 291.8 397.7 284.5 393.0 277.0C388.3 269.5 384.8 263.5 382.0 257.0C379.2 250.5 378.0 247.7 376.0 238.0C374.0 228.3 372.2 210.0 370.0 199.0C367.8 188.0 369.7 187.3 363.0 172.0C356.3 156.7 336.3 120.2 330.0 107.0C323.7 93.8 326.2 99.3 325.0 93.0C323.8 86.7 321.8 77.0 323.0 69.0C324.2 61.0 330.3 50.5 332.0 45.0C333.7 39.5 333.5 39.0 333.0 36.0C332.5 33.0 330.5 29.3 329.0 27.0C327.5 24.7 327.3 24.3 324.0 22.0C320.7 19.7 313.3 16.3 309.0 13.0C304.7 9.7 300.0 7.5 298.0 2.0C296.0 -3.5 343.3 -16.3 297.0 -20.0C250.7 -23.7 66.5 -29.8 20.0 -20.0Z" fill="#000"/>
-</svg></span>
-              a12s-dev/android_build_scripts
-            </span>
-            <span class="badge">Build Scripts</span>
-            <span class="branch-pill">evolution-24.0</span>
-          </div>
-          <h1>Exynos 850 Build Scripts</h1>
-          <p>One-shot build, patch application, and packaging scripts for Evolution X and LineageOS on Samsung Exynos 850 devices.</p>
-        </div>
-        <div class="hero-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <path d="M24 6L39 14.5V33.5L24 42L9 33.5V14.5L24 6Z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M24 16V29M18.5 24L24 29.5L29.5 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></div>
-      </header>
-
-      <section class="bento">
-        <div class="card card-specs">
-          <span class="card-kicker">Context</span>
-          <h2 class="card-title">Target &amp; Stack</h2>
-          <div class="specs"><div class="spec-row"><span class="spec-k">Targets</span><span class="spec-v">Galaxy A12s · M12 · A13</span></div><div class="spec-row"><span class="spec-k">ROMs</span><span class="spec-v">Evolution X 12.5 · LOS 22.2 / 21</span></div><div class="spec-row"><span class="spec-k">Upstream</span><span class="spec-v">samsungexynos850/build_scripts</span></div></div>
-        </div>
-
-        <div class="card card-highlights">
-          <span class="card-kicker">Inside this repo</span>
-          <h2 class="card-title">Key Highlights</h2>
-          <ul class="highlights"><li>Automated source patching including Aperture &amp; Camera HAL patches</li><li>One-shot ROM build scripts for clean repeatable server runs</li><li>Handles vbmeta, recovery, and zip packaging workflows</li><li>Tuned for high-core-count cloud build servers like ServerHive</li></ul>
-        </div>
-
-        <div class="card card-quick">
-          <span class="card-kicker">Quick start</span>
-          <h2 class="card-title">Clone Scripts</h2>
-          <div class="code-box">git clone -b evolution-24.0
-  https://github.com/a12s-dev/android_build_scripts.git</div>
-          <p class="code-note">Run from your Android build root after syncing local_manifests.</p>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <div class="brand-foot">
-          <span>Varifocal</span>
-          <span class="brand-dot"></span>
-          <span class="brand-sub">varifocal.github.io</span>
-          <span class="brand-dot"></span>
-          <span class="brand-sub">t.me/Varifocal</span>
-        </div>
-        <div class="foot-pills"><span class="foot-pill">Mixed</span><span class="foot-pill">Open Source</span><span class="foot-pill">Fork</span></div>
-      </footer>
-    </div>
-  </foreignObject>
+  <rect x="2" y="2" width="1196" height="216" rx="26" fill="none" stroke="#692a1e" stroke-width="2"/>
 </svg>
