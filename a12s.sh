@@ -22,14 +22,14 @@ if [ -x device/samsung/a12s/patches/apply.sh ]; then
     bash device/samsung/a12s/patches/apply.sh "$(pwd)"
 fi
 
-# Build EvolutionX userdebug package for Galaxy A12s (SM-A127F) with Muru defaults
+# Relax nounset around envsetup/lunch because AOSP scripts read unset vars.
 set +u
 . build/envsetup.sh
 lunch lineage_a12s-cp2a-userdebug
 m evolution -j"$(nproc)"
 set -u
 
-# Replace standalone out/target/product/a12s/vbmeta.img with verified working vbmeta.img
+# Soong generates vbmeta with flags=0, which S-Boot rejects on unlocked A12s.
 OUT_DIR_A12S="out/target/product/a12s"
 if [ -d "$OUT_DIR_A12S" ]; then
     cp -f device/samsung/a12s/prebuilt/vbmeta.img "$OUT_DIR_A12S/vbmeta.img"
