@@ -179,7 +179,7 @@ verify_unified_ota_artifacts() {
     local overlay_list="M12FrameworkOverlay M12SettingsOverlay M12SettingsProviderOverlay"
     if [ -f device/samsung/a12s/rro_overlays/Android.bp ]; then
       local declared
-      declared="$(sed -n 's/^[[:space:]]*name:[[:space:]]*"\((M12\|F12)[A-Za-z0-9_]*Overlay\)".*/\1/p' device/samsung/a12s/rro_overlays/Android.bp | sort -u || true)"
+      declared="$(sed -nE 's/^[[:space:]]*name:[[:space:]]*"((M12|F12)[A-Za-z0-9_]*Overlay)".*/\1/p' device/samsung/a12s/rro_overlays/Android.bp | sort -u || true)"
       if [ -n "$declared" ]; then
         overlay_list="$(printf '%s\n%s\n' "$overlay_list" "$declared" | tr ' ' '\n' | sort -u)"
       fi
