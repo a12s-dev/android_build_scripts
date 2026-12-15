@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" width="100%" role="img" aria-label="a12s-dev/android_build_scripts">
+  <defs>
+    <clipPath id="cardClip"><rect width="1000" height="220" rx="34"/></clipPath>
+  </defs>
+  <style>
+    .f { font-family: "Google Sans Flex", "Google Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .title { font-size: 32px; font-weight: 700; letter-spacing: -0.025em; fill: #ffdad9; }
+    .desc { font-size: 16.5px; font-weight: 400; fill: #ffdad9; opacity: 0.90; }
+    .pill-text { font-size: 12.5px; font-weight: 600; fill: #ffdad9; }
+    .spin-bg { animation: spinSlow 36s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .spin-shape { animation: spinSlow 72s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @media (max-width: 600px) {
+      .title { font-size: 36px; }
+      .desc { font-size: 17.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <g clip-path="url(#cardClip)">
+    <rect width="1000" height="220" rx="34" fill="#6b2029"/>
+
+    <!-- Slow-spinning background M3E shape -->
+    <g transform="translate(892, 42)">
+      <g class="spin-bg">
+        <path d="M0.9969 0.5C0.9969 0.518 0.9907 0.5359 0.9783 0.5504C0.953 0.5801 0.9277 0.6098 0.9024 0.6395C0.8918 0.652 0.8854 0.6674 0.8841 0.6837C0.881 0.7226 0.8779 0.7615 0.8748 0.8004C0.8718 0.8385 0.8415 0.8687 0.8035 0.8717C0.7646 0.8748 0.7257 0.8779 0.6868 0.881C0.6705 0.8823 0.655 0.8887 0.6426 0.8993C0.6129 0.9246 0.5832 0.9499 0.5535 0.9752C0.5245 1 0.4817 1 0.4527 0.9752C0.423 0.9499 0.3933 0.9246 0.3636 0.8993C0.3512 0.8887 0.3357 0.8823 0.3194 0.881C0.2805 0.8779 0.2416 0.8748 0.2027 0.8717C0.1646 0.8687 0.1344 0.8385 0.1314 0.8004C0.1283 0.7615 0.1252 0.7226 0.1221 0.6837C0.1208 0.6674 0.1144 0.652 0.1038 0.6395C0.0785 0.6098 0.0532 0.5801 0.0278 0.5504C0.0031 0.5214 0.0031 0.4786 0.0278 0.4496C0.0532 0.4199 0.0785 0.3902 0.1038 0.3605C0.1144 0.3481 0.1208 0.3326 0.1221 0.3163C0.1252 0.2774 0.1283 0.2385 0.1314 0.1996C0.1344 0.1615 0.1646 0.1313 0.2027 0.1283C0.2416 0.1252 0.2805 0.1221 0.3194 0.119C0.3357 0.1177 0.3512 0.1113 0.3636 0.1007C0.3933 0.0754 0.423 0.0501 0.4527 0.0248C0.4817 0 0.5245 0 0.5535 0.0248C0.5832 0.0501 0.6129 0.0754 0.6426 0.1007C0.655 0.1113 0.6705 0.1177 0.6868 0.119C0.7257 0.1221 0.7646 0.1252 0.8035 0.1283C0.8415 0.1313 0.8718 0.1615 0.8748 0.1996C0.8779 0.2385 0.881 0.2774 0.8841 0.3163C0.8854 0.3326 0.8918 0.3481 0.9024 0.3605C0.9277 0.3902 0.953 0.4199 0.9783 0.4496C0.9907 0.4641 0.9969 0.482 0.9969 0.5Z" transform="scale(390) translate(-0.5, -0.5)" fill="#f28b8e" opacity="0.16"/>
+      </g>
+    </g>
+
+    <!-- Left column: slowly spinning M3E shape with upright logo -->
+    <g transform="translate(106, 88)">
+      <g class="spin-shape">
+        <path d="M0.5 0.0052C0.5256 0.0052 0.5512 0.0155 0.57 0.0361C0.5949 0.0634 0.6335 0.0738 0.6687 0.0625C0.7219 0.0456 0.7781 0.078 0.79 0.1326C0.7979 0.1687 0.8262 0.1969 0.8623 0.2048C0.9168 0.2167 0.9492 0.2729 0.9323 0.3261C0.9211 0.3614 0.9314 0.3999 0.9588 0.4248C1 0.4624 1 0.5273 0.9588 0.5648C0.9314 0.5898 0.9211 0.6283 0.9323 0.6636C0.9492 0.7167 0.9168 0.7729 0.8623 0.7849C0.8262 0.7928 0.7979 0.821 0.79 0.8571C0.7781 0.9116 0.7219 0.9441 0.6687 0.9272C0.6335 0.9159 0.5949 0.9263 0.57 0.9536C0.5324 0.9949 0.4676 0.9949 0.43 0.9536C0.4051 0.9263 0.3665 0.9159 0.3312 0.9272C0.2781 0.9441 0.2219 0.9116 0.21 0.8571C0.2021 0.821 0.1739 0.7928 0.1377 0.7849C0.0832 0.7729 0.0508 0.7167 0.0677 0.6636C0.0789 0.6283 0.0686 0.5898 0.0412 0.5648C0 0.5273 0 0.4624 0.0412 0.4248C0.0686 0.3999 0.0789 0.3614 0.0677 0.3261C0.0508 0.2729 0.0832 0.2167 0.1377 0.2048C0.1739 0.1969 0.2021 0.1687 0.21 0.1326C0.2219 0.078 0.2781 0.0456 0.3312 0.0625C0.3665 0.0738 0.4051 0.0634 0.43 0.0361C0.4488 0.0155 0.4744 0.0052 0.5 0.0052Z" transform="scale(94) translate(-0.5, -0.5)" fill="#f28b8e"/>
+      </g>
+      <g transform="translate(-20, -20) scale(1.66)" fill="#470712"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm1.5 4.5l3.5 3.5-3.5 3.5 1.4 1.4L11.8 12 6.9 7.1 5.5 8.5zM12 15h6v2h-6v-2z"/></g>
+    </g>
+
+    <!-- Branch pill with Git branch SVG symbol directly below shape -->
+    <g class="f" transform="translate(53, 156)">
+      <rect width="106" height="28" rx="14" fill="rgba(255, 218, 217, 0.14)"/>
+      <g transform="translate(10, 7) scale(0.875)" fill="#f28b8e"><path fill-rule="evenodd" d="M11.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm-2.25.75a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.492 2.492 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25zM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zM3.5 3.25a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0z"/></g>
+      <text x="28" y="18.5" class="pill-text">pixelos-17</text>
+    </g>
+
+    <!-- Main column: Repo name, live description, hashtag-symbol tags -->
+    <g class="f">
+      <text x="212" y="72" class="title">android_build_scripts</text>
+      <text x="212" y="106" class="desc">Build scripts for Exynos 850 devices — forked from</text>
+      <text x="212" y="130" class="desc">samsungexynos850/android_build_scripts</text>
+      
+      <g transform="translate(212, 156)">
+        <rect width="95" height="28" rx="14" fill="rgba(255, 218, 217, 0.14)"/>
+        <g transform="translate(10, 7) scale(0.58)" fill="#f28b8e"><path d="M9.8 3L8.9 8H4v2h4.5l-.9 4H3v2h4.2l-.9 5h2l.9-5h4.6l-.9 5h2l.9-5H20v-2h-3.8l.9-4H21V8h-3.5l.9-5h-2l-.9 5h-4.6l.9-5h-2zm.7 7h4.6l-.9 4H9.6l.9-4z"/></g>
+        <text x="26" y="18.5" class="pill-text">exynos850</text>
+      </g>
+      <g transform="translate(317, 156)">
+        <rect width="68" height="28" rx="14" fill="rgba(255, 218, 217, 0.14)"/>
+        <g transform="translate(10, 7) scale(0.58)" fill="#f28b8e"><path d="M9.8 3L8.9 8H4v2h4.5l-.9 4H3v2h4.2l-.9 5h2l.9-5h4.6l-.9 5h2l.9-5H20v-2h-3.8l.9-4H21V8h-3.5l.9-5h-2l-.9 5h-4.6l.9-5h-2zm.7 7h4.6l-.9 4H9.6l.9-4z"/></g>
+        <text x="26" y="18.5" class="pill-text">shell</text>
+      </g>
+      <g transform="translate(395, 156)">
+        <rect width="88" height="28" rx="14" fill="rgba(255, 218, 217, 0.14)"/>
+        <g transform="translate(10, 7) scale(0.58)" fill="#f28b8e"><path d="M9.8 3L8.9 8H4v2h4.5l-.9 4H3v2h4.2l-.9 5h2l.9-5h4.6l-.9 5h2l.9-5H20v-2h-3.8l.9-4H21V8h-3.5l.9-5h-2l-.9 5h-4.6l.9-5h-2zm.7 7h4.6l-.9 4H9.6l.9-4z"/></g>
+        <text x="26" y="18.5" class="pill-text">a12s-dev</text>
+      </g>
+    </g>
+
+    <!-- Top-right circular tonal link indicator -->
+    <g transform="translate(932, 24)">
+      <circle cx="22" cy="22" r="22" fill="rgba(255, 218, 217, 0.14)"/>
+      <g transform="translate(10, 10)" fill="#ffdad9"><path d="M6 17.6L14.6 9H7V7h11v11h-2v-7.6L7.4 19 6 17.6z"/></g>
+    </g>
+  </g>
+</svg>
