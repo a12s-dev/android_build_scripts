@@ -136,7 +136,8 @@ verify_unified_ota_artifacts() {
     for z in \
         "$out_dir"/EvolutionX-*"$TARGET_DEVICE"*.zip \
         "$out_dir"/evolution_*"$TARGET_DEVICE"*.zip \
-        "$out_dir"/lineage-*"$TARGET_DEVICE"*.zip; do
+        "$out_dir"/lineage-*"$TARGET_DEVICE"*.zip \
+        "$out_dir"/lineage_*"$TARGET_DEVICE"*.zip; do
         if [ -f "$z" ]; then
             ota_zips+=("$z")
         fi
