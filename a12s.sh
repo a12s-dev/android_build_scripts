@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROM_NAME="${ROM_NAME:-pixelos}"
-MANIFEST_BRANCH="${MANIFEST_BRANCH:-pixelos-17}"
+MANIFEST_BRANCH="${MANIFEST_BRANCH:-pixelos-17.0}"
 ROMS_BASE_URL="https://raw.githubusercontent.com/a12s-dev/local_manifests/${MANIFEST_BRANCH}/ROMS/${ROM_NAME}"
 VBMETA_URL="https://github.com/a12s-dev/android_device_samsung_a12s/releases/download/vbmeta-a12s/vbmeta.img"
 VBMETA_SHA256="2c64f6e34b478c2d4eafcbd555f09d56738d973e967bda27e8de78bc97092ccf"
